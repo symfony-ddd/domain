@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Tests\Integration;
+namespace DomainEngine\ToolkitBundle\Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
-use SymfonyDDD\ToolkitBundle\DependencyInjection\ToolkitExtension;
+use DomainEngine\ToolkitBundle\DependencyInjection\ToolkitExtension;
 
 class ConfigurationIntegrationTest extends KernelTestCase
 {
@@ -31,16 +31,16 @@ class ConfigurationIntegrationTest extends KernelTestCase
         $loader->load('default.yaml');
 
         // Process with extension
-        $configs = $container->getExtensionConfig('ddd_toolkit');
+        $configs = $container->getExtensionConfig('domain_engine');
         $extension->load($configs, $container);
 
         // Verify services are registered
-        $this->assertTrue($container->hasAlias('ddd_toolkit.command_bus'));
-        $this->assertTrue($container->hasAlias('ddd_toolkit.event_bus'));
+        $this->assertTrue($container->hasAlias('domain_engine.command_bus'));
+        $this->assertTrue($container->hasAlias('domain_engine.event_bus'));
 
         // Verify default buses are created
-        $this->assertTrue($container->hasDefinition('ddd_toolkit.bus.events'));
-        $this->assertTrue($container->hasDefinition('ddd_toolkit.bus.events'));
+        $this->assertTrue($container->hasDefinition('domain_engine.bus.events'));
+        $this->assertTrue($container->hasDefinition('domain_engine.bus.events'));
     }
 
     public function testCustomBusesConfigurationIntegration(): void
@@ -55,14 +55,14 @@ class ConfigurationIntegrationTest extends KernelTestCase
         $loader->load('custom_buses.yaml');
 
         // Process with extension
-        $configs = $container->getExtensionConfig('ddd_toolkit');
+        $configs = $container->getExtensionConfig('domain_engine');
         $extension->load($configs, $container);
 
         // Verify aliases point to custom services
-        $commandBusAlias = $container->getAlias('ddd_toolkit.command_bus');
+        $commandBusAlias = $container->getAlias('domain_engine.command_bus');
         $this->assertEquals('app.custom_command_bus', (string) $commandBusAlias);
 
-        $eventBusAlias = $container->getAlias('ddd_toolkit.event_bus');
+        $eventBusAlias = $container->getAlias('domain_engine.event_bus');
         $this->assertEquals('app.custom_event_bus', (string) $eventBusAlias);
 
         // Verify custom buses are created (since they don't exist)
@@ -82,19 +82,19 @@ class ConfigurationIntegrationTest extends KernelTestCase
         $loader->load('partial_config.yaml');
 
         // Process with extension
-        $configs = $container->getExtensionConfig('ddd_toolkit');
+        $configs = $container->getExtensionConfig('domain_engine');
         $extension->load($configs, $container);
 
         // Verify mixed configuration
-        $commandBusAlias = $container->getAlias('ddd_toolkit.command_bus');
+        $commandBusAlias = $container->getAlias('domain_engine.command_bus');
         $this->assertEquals('app.custom_command_bus', (string) $commandBusAlias);
 
-        $eventBusAlias = $container->getAlias('ddd_toolkit.event_bus');
-        $this->assertEquals('ddd_toolkit.bus.events', (string) $eventBusAlias);
+        $eventBusAlias = $container->getAlias('domain_engine.event_bus');
+        $this->assertEquals('domain_engine.bus.events', (string) $eventBusAlias);
 
         // Verify appropriate buses are created
         $this->assertTrue($container->hasDefinition('app.custom_command_bus'));
-        $this->assertTrue($container->hasDefinition('ddd_toolkit.bus.events'));
+        $this->assertTrue($container->hasDefinition('domain_engine.bus.events'));
     }
 
 }

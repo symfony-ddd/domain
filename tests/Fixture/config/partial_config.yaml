@@ -1,5 +1,5 @@
 # Partial configuration for testing defaults
-ddd_toolkit:
+domain_engine:
     buses:
         command_bus: 'app.custom_command_bus'
         # event_bus uses default value

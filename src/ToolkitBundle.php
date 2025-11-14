@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle;
+namespace DomainEngine\ToolkitBundle;
 
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
-use SymfonyDDD\ToolkitBundle\DependencyInjection\Compiler\CommandRouterPass;
-use SymfonyDDD\ToolkitBundle\DependencyInjection\ToolkitExtension;
+use DomainEngine\ToolkitBundle\DependencyInjection\Compiler\CommandRouterPass;
+use DomainEngine\ToolkitBundle\DependencyInjection\ToolkitExtension;
 
 class ToolkitBundle extends AbstractBundle
 {

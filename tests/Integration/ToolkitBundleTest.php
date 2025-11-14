@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Tests\Integration;
+namespace DomainEngine\ToolkitBundle\Tests\Integration;
 
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use SymfonyDDD\ToolkitBundle\ToolkitBundle;
+use DomainEngine\ToolkitBundle\ToolkitBundle;
 
 class ToolkitBundleTest extends KernelTestCase
 {

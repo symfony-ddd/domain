@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Tests\Unit\DependencyInjection;
+namespace DomainEngine\ToolkitBundle\Tests\Unit\DependencyInjection;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Processor;
-use SymfonyDDD\ToolkitBundle\DependencyInjection\Configuration;
+use DomainEngine\ToolkitBundle\DependencyInjection\Configuration;
 
 class ConfigurationTest extends TestCase
 {
@@ -26,7 +26,7 @@ class ConfigurationTest extends TestCase
         $this->assertArrayHasKey('command_bus', $config['buses']);
         $this->assertArrayHasKey('event_bus', $config['buses']);
 
-        $this->assertEquals('ddd_toolkit.bus.commands', $config['buses']['command_bus']);
-        $this->assertEquals('ddd_toolkit.bus.events', $config['buses']['event_bus']);
+        $this->assertEquals('domain_engine.bus.commands', $config['buses']['command_bus']);
+        $this->assertEquals('domain_engine.bus.events', $config['buses']['event_bus']);
     }
 }

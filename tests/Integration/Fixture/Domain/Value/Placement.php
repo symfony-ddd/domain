@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Integration\Fixture\Domain\Value;
 
-use SymfonyDDD\ToolkitBundle\library\Value\BoolValue;
+use DomainEngine\ToolkitBundle\library\Value\BoolValue;
 
 readonly class Placement extends BoolValue
 {

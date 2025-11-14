@@ -17,7 +17,7 @@ class MyBusAdapter implements CommandBus
 
 Configure it:
 ```yaml
-ddd_toolkit:
+domain_engine:
   buses:
     command_bus: 'app.my_bus_adapter'
 ```

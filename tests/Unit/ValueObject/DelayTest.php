@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Tests\Unit\ValueObject;
+namespace DomainEngine\ToolkitBundle\Tests\Unit\ValueObject;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use SymfonyDDD\ToolkitBundle\Tests\Unit\ValueObject\Mock\Delay;
+use DomainEngine\ToolkitBundle\Tests\Unit\ValueObject\Mock\Delay;
 
 class DelayTest extends TestCase
 {

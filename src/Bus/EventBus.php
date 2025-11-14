@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Bus;
+namespace DomainEngine\ToolkitBundle\Bus;
 
-use SymfonyDDD\ToolkitBundle\library\DomainEvent;
+use DomainEngine\ToolkitBundle\library\DomainEvent;
 
 interface EventBus
 {

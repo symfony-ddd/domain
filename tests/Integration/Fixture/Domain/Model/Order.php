@@ -6,7 +6,7 @@ namespace Integration\Fixture\Domain\Model;
 use DomainException;
 use Integration\Fixture\Domain\Value\OrderId;
 use Integration\Fixture\Domain\Value\Placement;
-use SymfonyDDD\ToolkitBundle\Aggregate;
+use DomainEngine\ToolkitBundle\Aggregate;
 
 class Order extends Aggregate
 {

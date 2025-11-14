@@ -6,7 +6,7 @@ namespace Integration\Fixture\Application\CommandHandler;
 use Integration\Fixture\Application\Command\PlaceOrder;
 use Integration\Fixture\Domain\Model\Order;
 use Integration\Fixture\Domain\Orders;
-use SymfonyDDD\ToolkitBundle\library\CommandHandler;
+use DomainEngine\ToolkitBundle\library\CommandHandler;
 
 final readonly class PlaceOrderHandler
 {

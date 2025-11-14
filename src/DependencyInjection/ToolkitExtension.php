@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\DependencyInjection;
+namespace DomainEngine\ToolkitBundle\DependencyInjection;
 
 use BadMethodCallException;
 use Symfony\Component\Config\FileLocator;
@@ -11,9 +11,9 @@ use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 use Symfony\Component\Messenger\MessageBus;
-use SymfonyDDD\ToolkitBundle\Bridge\DefaultCommandBus;
-use SymfonyDDD\ToolkitBundle\library\Command;
-use SymfonyDDD\ToolkitBundle\library\CommandHandler;
+use DomainEngine\ToolkitBundle\Bridge\DefaultCommandBus;
+use DomainEngine\ToolkitBundle\library\Command;
+use DomainEngine\ToolkitBundle\library\CommandHandler;
 
 class ToolkitExtension extends Extension
 {
@@ -79,7 +79,7 @@ class ToolkitExtension extends Extension
                 }
                 $tag['manualEventRelease'] = $attribute->manualEventRelease;
 
-                $definition->addTag('ddd_toolkit.command.handler', $tag);
+                $definition->addTag('domain_engine.command.handler', $tag);
             }
         );
 
@@ -107,7 +107,7 @@ class ToolkitExtension extends Extension
             $this->createDefaultBus($commandBusServiceId, $container);
         }
 
-        $container->setAlias('ddd_toolkit.command_bus', $commandBusServiceId);
+        $container->setAlias('domain_engine.command_bus', $commandBusServiceId);
     }
 
     private function configureEventBus(string $eventBusServiceId, ContainerBuilder $container): void
@@ -116,7 +116,7 @@ class ToolkitExtension extends Extension
             $this->createDefaultBus($eventBusServiceId, $container);
         }
 
-        $container->setAlias('ddd_toolkit.event_bus', $eventBusServiceId);
+        $container->setAlias('domain_engine.event_bus', $eventBusServiceId);
     }
 
     private function createDefaultBus(string $serviceId, ContainerBuilder $container): void
@@ -128,6 +128,6 @@ class ToolkitExtension extends Extension
 
     public function getAlias(): string
     {
-        return 'ddd_toolkit';
+        return 'domain_engine';
     }
 }

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Tests\Unit\ValueObject\Mock;
+namespace DomainEngine\ToolkitBundle\Tests\Unit\ValueObject\Mock;
 
-use SymfonyDDD\ToolkitBundle\library\Value\ToggleValue;
+use DomainEngine\ToolkitBundle\library\Value\ToggleValue;
 
 readonly class DarkModeToggle extends ToggleValue
 {

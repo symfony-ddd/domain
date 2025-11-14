@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
-use SymfonyDDD\ToolkitBundle\Bus\CommandBus;
-use SymfonyDDD\ToolkitBundle\Bus\EventBus;
+use DomainEngine\ToolkitBundle\Bus\CommandBus;
+use DomainEngine\ToolkitBundle\Bus\EventBus;
 
 return static function (ContainerConfigurator $container): void {
     $services = $container->services()
@@ -12,7 +12,7 @@ return static function (ContainerConfigurator $container): void {
         ->autoconfigure()
         ->private();
 
-    $services->load('SymfonyDDD\\ToolkitBundle\\', '../src/')
+    $services->load('DomainEngine\\ToolkitBundle\\', '../src/')
         ->exclude([
             '../src/ToolkitBundle.php',
             '../src/DependencyInjection/',
@@ -20,9 +20,9 @@ return static function (ContainerConfigurator $container): void {
             '../src/Exception/',
         ]);
 
-    $services->alias(CommandBus::class, 'ddd_toolkit.command_bus')
+    $services->alias(CommandBus::class, 'domain_engine.command_bus')
         ->public(false);
 
-    $services->alias(EventBus::class, 'ddd_toolkit.event_bus')
+    $services->alias(EventBus::class, 'domain_engine.event_bus')
         ->public(false);
 };

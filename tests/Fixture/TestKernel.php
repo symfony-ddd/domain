@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Tests\Fixtures;
+namespace DomainEngine\ToolkitBundle\Tests\Fixtures;
 
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Kernel;
-use SymfonyDDD\ToolkitBundle\ToolkitBundle;
+use DomainEngine\ToolkitBundle\ToolkitBundle;
 
 class TestKernel extends Kernel
 {
@@ -28,7 +28,7 @@ class TestKernel extends Kernel
             'test' => true,
             'secret' => 'test-secret',
         ]);
-        $container->loadFromExtension('ddd_toolkit', [
+        $container->loadFromExtension('domain_engine', [
         ]);
     }
 }

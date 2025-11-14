@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Tests\Unit\ValueObject\Mock;
+namespace DomainEngine\ToolkitBundle\Tests\Unit\ValueObject\Mock;
 
 use InvalidArgumentException;
-use SymfonyDDD\ToolkitBundle\library\Value\IntValue;
+use DomainEngine\ToolkitBundle\library\Value\IntValue;
 
 readonly class Delay extends IntValue
 {

@@ -1,8 +1,15 @@
 {
-    "name": "symfony-ddd/toolkit",
+    "name": "domain-engine/toolkit",
     "type": "symfony-bundle",
-    "description": "A Symfony bundle providing domain interfaces",
-    "keywords": ["symfony", "bundle", "ddd", "value-object", "domain-event", "domain"],
+    "description": "Implementation of DDD concepts library as Symfony Bundle",
+    "keywords": [
+        "symfony",
+        "bundle",
+        "ddd",
+        "value-object",
+        "domain-event",
+        "domain"
+    ],
     "license": "MIT",
     "authors": [
         {
@@ -25,12 +32,12 @@
     },
     "autoload": {
         "psr-4": {
-            "SymfonyDDD\\ToolkitBundle\\": "src/"
+            "DomainEngine\\ToolkitBundle\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "SymfonyDDD\\ToolkitBundle\\Tests\\": "tests/"
+            "DomainEngine\\ToolkitBundle\\Tests\\": "tests/"
         }
     },
     "extra": {

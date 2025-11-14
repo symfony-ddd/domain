@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Bus;
+namespace DomainEngine\ToolkitBundle\Bus;
 
 final readonly class Commander
 {

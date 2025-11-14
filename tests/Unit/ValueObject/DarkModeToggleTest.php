@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Tests\Unit\ValueObject;
+namespace DomainEngine\ToolkitBundle\Tests\Unit\ValueObject;
 
 use PHPUnit\Framework\TestCase;
-use SymfonyDDD\ToolkitBundle\Tests\Unit\ValueObject\Mock\DarkModeToggle;
+use DomainEngine\ToolkitBundle\Tests\Unit\ValueObject\Mock\DarkModeToggle;
 
 class DarkModeToggleTest extends TestCase
 {

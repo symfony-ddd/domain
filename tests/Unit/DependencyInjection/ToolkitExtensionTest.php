@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle\Tests\Unit\DependencyInjection;
+namespace DomainEngine\ToolkitBundle\Tests\Unit\DependencyInjection;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\Messenger\MessageBus;
-use SymfonyDDD\ToolkitBundle\DependencyInjection\ToolkitExtension;
+use DomainEngine\ToolkitBundle\DependencyInjection\ToolkitExtension;
 
 class ToolkitExtensionTest extends TestCase
 {
@@ -23,7 +23,7 @@ class ToolkitExtensionTest extends TestCase
 
     public function testExtensionAlias(): void
     {
-        $this->assertEquals('ddd_toolkit', $this->extension->getAlias());
+        $this->assertEquals('domain_engine', $this->extension->getAlias());
     }
 
     public function testDefaultBusConfiguration(): void
@@ -33,28 +33,28 @@ class ToolkitExtensionTest extends TestCase
         $this->extension->load([$config], $this->container);
 
         // Check that aliases are created
-        $this->assertTrue($this->container->hasAlias('ddd_toolkit.command_bus'));
-        $this->assertTrue($this->container->hasAlias('ddd_toolkit.event_bus'));
+        $this->assertTrue($this->container->hasAlias('domain_engine.command_bus'));
+        $this->assertTrue($this->container->hasAlias('domain_engine.event_bus'));
 
         // Check that default buses are created
-        $this->assertTrue($this->container->hasDefinition('ddd_toolkit.bus.commands'));
-        $this->assertTrue($this->container->hasDefinition('ddd_toolkit.bus.events'));
+        $this->assertTrue($this->container->hasDefinition('domain_engine.bus.commands'));
+        $this->assertTrue($this->container->hasDefinition('domain_engine.bus.events'));
 
         // Check bus definitions
-        $commandBusDefinition = $this->container->getDefinition('ddd_toolkit.bus.commands');
+        $commandBusDefinition = $this->container->getDefinition('domain_engine.bus.commands');
         $this->assertEquals(MessageBus::class, $commandBusDefinition->getClass());
         $this->assertTrue($commandBusDefinition->hasTag('messenger.bus'));
 
-        $eventBusDefinition = $this->container->getDefinition('ddd_toolkit.bus.events');
+        $eventBusDefinition = $this->container->getDefinition('domain_engine.bus.events');
         $this->assertEquals(MessageBus::class, $eventBusDefinition->getClass());
         $this->assertTrue($eventBusDefinition->hasTag('messenger.bus'));
 
         // Check aliases point to correct services
-        $commandBusAlias = $this->container->getAlias('ddd_toolkit.command_bus');
-        $this->assertEquals('ddd_toolkit.bus.commands', (string) $commandBusAlias);
+        $commandBusAlias = $this->container->getAlias('domain_engine.command_bus');
+        $this->assertEquals('domain_engine.bus.commands', (string) $commandBusAlias);
 
-        $eventBusAlias = $this->container->getAlias('ddd_toolkit.event_bus');
-        $this->assertEquals('ddd_toolkit.bus.events', (string) $eventBusAlias);
+        $eventBusAlias = $this->container->getAlias('domain_engine.event_bus');
+        $this->assertEquals('domain_engine.bus.events', (string) $eventBusAlias);
     }
 
     public function testCustomBusConfiguration(): void
@@ -76,15 +76,15 @@ class ToolkitExtensionTest extends TestCase
         $this->extension->load([$config], $this->container);
 
         // Check aliases point to custom services
-        $commandBusAlias = $this->container->getAlias('ddd_toolkit.command_bus');
+        $commandBusAlias = $this->container->getAlias('domain_engine.command_bus');
         $this->assertEquals('app.custom_command_bus', (string) $commandBusAlias);
 
-        $eventBusAlias = $this->container->getAlias('ddd_toolkit.event_bus');
+        $eventBusAlias = $this->container->getAlias('domain_engine.event_bus');
         $this->assertEquals('app.custom_event_bus', (string) $eventBusAlias);
 
         // Default buses should not be created
-        $this->assertFalse($this->container->hasDefinition('ddd_toolkit.bus.commands'));
-        $this->assertFalse($this->container->hasDefinition('ddd_toolkit.bus.events'));
+        $this->assertFalse($this->container->hasDefinition('domain_engine.bus.commands'));
+        $this->assertFalse($this->container->hasDefinition('domain_engine.bus.events'));
     }
 
 
@@ -104,14 +104,14 @@ class ToolkitExtensionTest extends TestCase
         $this->extension->load([$config], $this->container);
 
         // Command bus should use custom service
-        $commandBusAlias = $this->container->getAlias('ddd_toolkit.command_bus');
+        $commandBusAlias = $this->container->getAlias('domain_engine.command_bus');
         $this->assertEquals('app.custom_command_bus', (string) $commandBusAlias);
 
         // Event bus should use default
-        $eventBusAlias = $this->container->getAlias('ddd_toolkit.event_bus');
-        $this->assertEquals('ddd_toolkit.bus.events', (string) $eventBusAlias);
+        $eventBusAlias = $this->container->getAlias('domain_engine.event_bus');
+        $this->assertEquals('domain_engine.bus.events', (string) $eventBusAlias);
 
         // Default event bus should be created
-        $this->assertTrue($this->container->hasDefinition('ddd_toolkit.bus.events'));
+        $this->assertTrue($this->container->hasDefinition('domain_engine.bus.events'));
     }
 }

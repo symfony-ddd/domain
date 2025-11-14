@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace SymfonyDDD\ToolkitBundle;
+namespace DomainEngine\ToolkitBundle;
 
-use SymfonyDDD\ToolkitBundle\library\AggregateRoot;
-use SymfonyDDD\ToolkitBundle\library\DomainEvent;
+use DomainEngine\ToolkitBundle\library\AggregateRoot;
+use DomainEngine\ToolkitBundle\library\DomainEvent;
 
 abstract class Aggregate implements AggregateRoot
 {
